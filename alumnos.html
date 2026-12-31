@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<base target="_top">
+<title>Alumnos | Educativo Altiora</title>
+<style>
+:root{color-scheme:light;--navy:#193d53;--text:#243947;--muted:#617482;--border:#dce5e9;--bg:#f3f6f8;--accent:#23776d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 "Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text)}[hidden]{display:none!important}
+header{background:var(--navy);color:white;padding:22px 28px}.brand{max-width:1480px;margin:auto;display:flex;align-items:center;gap:12px}.mark{width:39px;height:39px;border:1px solid #8ba4b4;border-radius:10px;display:grid;place-items:center;font-size:22px;font-weight:700;flex:0 0 39px}.brand strong{display:block;font-size:20px}.brand span{font-size:13px;color:#d5e4eb}
+main{max-width:1480px;margin:auto;padding:28px}h1{font-size:31px;line-height:1.2;margin:0 0 5px;letter-spacing:-.8px}h2{font-size:21px;color:var(--navy);margin:0 0 12px}.subtitle,.note{color:var(--muted);margin:0}.intro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}
+.panel{background:white;border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:0 2px 12px #193d5307;margin-bottom:18px;min-width:0}.pad{padding:20px}.launch{max-width:650px;margin:auto;padding:26px}.launch p{margin:0 0 18px}
+.button,button{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:600;min-height:46px;border:1px solid #c5d3d9;background:white;padding:9px 15px;border-radius:7px;color:var(--navy);text-decoration:none;cursor:pointer;touch-action:manipulation}.primary{background:var(--accent);border-color:var(--accent);color:white}.primary:hover{background:#195c55}button:disabled{opacity:.5;cursor:not-allowed}
+.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.filters,.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;padding:20px;align-items:end}.form-grid{padding:0}.wide{grid-column:1/-1}label{font-size:14px;font-weight:600;display:block;margin-bottom:6px}input,select,textarea{font:inherit;font-size:16px;width:100%;min-width:0;min-height:46px;padding:9px 11px;border:1px solid #cbd6db;border-radius:7px;background:white;color:var(--text)}textarea{min-height:75px;resize:vertical}input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible,.table-scroll:focus-visible{outline:3px solid #76b9af;outline-offset:2px}
+.status{padding:13px 20px;border-bottom:1px solid var(--border);font-size:14px;color:#25625c;background:#eff7f5}.status.error{color:#972f23;background:#fce8e4}.table-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 20px;border-top:1px solid var(--border);flex-wrap:wrap;font-weight:600}.hint{font-size:13px;color:var(--muted);font-weight:400}.table-scroll{width:100%;overflow:auto;max-height:65vh;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch}table{border-collapse:separate;border-spacing:0;width:100%;min-width:1510px;font-size:14px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #e7edef;vertical-align:middle}th{background:#edf2f5;color:#2a4556;font-weight:650;position:sticky;top:0;z-index:2}th:first-child,td:first-child{position:sticky;left:0;z-index:1;min-width:98px;white-space:nowrap;box-shadow:2px 0 0 #e7edef}th:first-child{z-index:3}td:first-child{background:white;font-weight:650;color:var(--navy)}tbody tr:nth-child(even) td{background:#f9fbfc}.level-col{text-align:center;min-width:92px}.level{display:inline-block;border-radius:5px;padding:3px 8px;font-size:13px;font-weight:650;white-space:nowrap}.bajo{background:#fce8e4;color:#972f23}.medio{background:#fff1d3;color:#7d580b}.alto{background:#dceddf;color:#27633a}.need{min-width:215px}.adapt{min-width:230px}.priority{min-width:105px}.legend{display:flex;gap:9px;flex-wrap:wrap;align-items:center;padding:15px 20px;font-size:13px;color:var(--muted)}.empty{text-align:center;padding:24px;color:var(--muted)}.note{font-size:13px}footer{font-size:13px;color:var(--muted);padding:14px 0}
+@media(max-width:780px){header{padding:16px}main{padding:20px 14px}h1{font-size:27px}.filters,.form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pad{padding:16px}.table-scroll{max-height:62vh}.table-scroll th,.table-scroll td{padding:13px 10px}.subtitle{font-size:16px}}
+@media(max-width:520px){.filters,.form-grid{grid-template-columns:1fr;padding:15px}.form-grid{padding:0}.wide{grid-column:auto}.toolbar{width:100%}.toolbar button{flex:1;min-height:48px}.launch{padding:21px}.launch .button{width:100%}.table-heading,.status,.legend{padding:12px 15px}input,select,button,.button{min-height:48px}.brand strong{font-size:19px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="mark" aria-hidden="true">A</div><div><strong>Educativo Altiora</strong><span>Gestión y análisis curricular · Bachillerato</span></div></div></header>
+<main>
+<section class="intro"><div><h1>Alumnos</h1><p class="subtitle">Consulta y captura en Google Sheets</p></div><div id="toolbar" class="toolbar" hidden><button type="button" id="recargar">Actualizar datos</button><button type="button" class="primary" id="nuevo">Agregar alumno</button></div></section>
+<section id="entrada" class="panel launch" hidden><h2>Acceso a la hoja de alumnos</h2><p>Abre el módulo protegido con tu cuenta institucional de Google para consultar, agregar o editar registros. Los datos no se guardan en GitHub Pages.</p><a id="abrir" class="button primary" target="_blank" rel="noopener noreferrer">Abrir módulo de alumnos</a><p class="note" style="margin-top:15px">Se abrirá otra pestaña. Regresa a esta página para continuar en el menú principal.</p><a href="index.html" class="button" style="margin-top:6px">Volver al inicio</a></section>
+<div id="app" hidden>
+<section id="editor" class="panel pad" hidden aria-labelledby="titulo-editor">
+<h2 id="titulo-editor">Agregar alumno</h2>
+<form id="formulario" class="form-grid">
+<div><label for="id">ID_ALUMNO</label><input id="id" name="ID_ALUMNO" placeholder="ALT-041" required pattern="ALT-[0-9]+" maxlength="20"></div>
+<div><label for="semestre">Semestre</label><select id="semestre" name="SEMESTRE" required><option value="">Selecciona</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+<div><label for="gr">Grupo (ej. 1A)</label><input id="gr" name="GRUPO" required maxlength="5" pattern="[1-6][A-Z]+"></div>
+<div id="competencias" class="form-grid wide"></div>
+<div class="wide"><label for="atencion">Necesidad de atención</label><textarea id="atencion" name="NECESIDAD_DE_ATENCION" required maxlength="300"></textarea></div>
+<div class="wide"><label for="adaptacion">Adaptación curricular</label><textarea id="adaptacion" name="ADAPTACION_CURRICULAR" required maxlength="500"></textarea></div>
+<div class="toolbar wide"><button type="submit" class="primary" id="guardar">Guardar en Google Sheets</button><button type="button" id="cancelar">Cancelar</button></div>
+<p class="note wide">La competencia prioritaria se calcula automáticamente en la hoja de cálculo.</p>
+</form>
+</section>
+<section class="panel">
+<div id="estado" class="status" role="status" aria-live="polite">Conectando con Google Sheets…</div>
+<div class="filters">
+<div><label for="busqueda">Buscar alumno</label><input id="busqueda" type="search" placeholder="ID o palabra clave"></div>
+<div><label for="grupo">Grupo</label><select id="grupo"><option value="">Todos los grupos</option></select></div>
+<div><label for="necesidad">Necesidad de atención</label><select id="necesidad"><option value="">Todas las necesidades</option></select></div>
+<button id="limpiar" type="button">Limpiar filtros</button>
+</div>
+<div class="table-heading"><span id="contador" role="status">—</span><span class="hint">Desliza lateralmente para consultar todas las columnas.</span></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tabla de alumnos desplazable horizontalmente"><table>
+<thead><tr><th>ID alumno</th><th>Grupo</th><th>Semestre</th><th class="level-col">Comunicación</th><th class="level-col">Pensamiento matemático</th><th class="level-col">Competencia digital</th><th class="level-col">Pensamiento crítico</th><th class="level-col">Colaboración</th><th class="level-col">Autonomía</th><th class="need">Necesidad de atención</th><th class="adapt">Adaptación curricular</th><th class="priority">Competencia prioritaria</th><th>Acción</th></tr></thead>
+<tbody id="alumnos"></tbody></table></div>
+<p id="sin-resultados" class="empty" hidden>No se encontraron alumnos con estos filtros.</p>
+<div class="legend"><span>Desempeño:</span><span class="level bajo">Bajo</span><span class="level medio">Medio</span><span class="level alto">Alto</span></div>
+</section></div>
+<noscript><p class="panel pad">Activa JavaScript para acceder al módulo de alumnos.</p></noscript>
+<footer>Educativo Altiora · Proyecto académico de la Maestría en Innovación Docente</footer>
+</main>
+<script>
+// URL de la aplicación web (sin el punto después de exec).
+const API_URL = "https://script.google.com/a/macros/uvp.edu.mx/s/AKfycbyt9ku8Yc19VYeommaFj8TVQ9B3HvsJEfryaCpvjGl3_VnFXS_tGeqNH8RT6eCe7ulY/exec";
+// Esta misma página se puede publicar en GitHub Pages y copiar en HtmlService.
+// GitHub abre la URL protegida en otra pestaña; Apps Script usa google.script.run.
+const $=id=>document.getElementById(id);
+const comps=[['C01_COMUNICACION','Comunicación'],['C02_PENSAMIENTO_MATEMATICO','Pensamiento matemático'],['C03_COMPETENCIA_DIGITAL','Competencia digital'],['C04_PENSAMIENTO_CRITICO','Pensamiento crítico'],['C05_COLABORACION','Colaboración'],['C06_AUTONOMIA','Autonomía']];
+const keys=['ID_ALUMNO','GRUPO','SEMESTRE',...comps.map(c=>c[0]),'NECESIDAD_DE_ATENCION','ADAPTACION_CURRICULAR','ID_COMPETENCIA_PRIORITARIA'];
+const norm=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+let alumnos=[],editando=null,ocupado=false,listaCargada=false;
+function texto(tag,val,clase){const el=document.createElement(tag);el.textContent=val??'';if(clase)el.className=clase;return el;}
+function estado(msg,error=false){$('estado').textContent=msg;$('estado').className=error?'status error':'status';}
+function setBusy(x){ocupado=x;['recargar','guardar','nuevo'].forEach(id=>$(id).disabled=x||(!listaCargada&&id==='nuevo'));document.querySelectorAll('.editar').forEach(e=>e.disabled=x);}
+function rellena(id,vals,label){const s=$(id),prev=s.value;s.replaceChildren();const p=texto('option',label);p.value='';s.appendChild(p);[...new Set(vals.map(String))].sort((a,b)=>a.localeCompare(b,'es',{numeric:true})).forEach(v=>{const o=texto('option',v);o.value=v;s.appendChild(o);});s.value=[...s.options].some(o=>o.value===prev)?prev:'';}
+function render(){const q=norm($('busqueda').value),g=$('grupo').value,n=$('necesidad').value;
+const rs=alumnos.filter(a=>norm(keys.map(k=>a[k]).join(' ')).includes(q)&&(!g||String(a.GRUPO)===g)&&(!n||String(a.NECESIDAD_DE_ATENCION)===n));$('alumnos').replaceChildren();
+for(const a of rs){const tr=document.createElement('tr');keys.forEach((k,i)=>{const td=document.createElement('td');if(i>=3&&i<=8){td.className='level-col';const v=String(a[k]);td.appendChild(texto('span',v,'level '+(['bajo','medio','alto'].includes(v)?v:'')));}else{td.textContent=a[k]??'';if(i===9)td.className='need';if(i===10)td.className='adapt';if(i===11)td.className='priority';}tr.appendChild(td);});const td=document.createElement('td'),b=texto('button','Editar','editar');b.type='button';b.disabled=ocupado;b.addEventListener('click',()=>abrirEditor(a));td.appendChild(b);tr.appendChild(td);$('alumnos').appendChild(tr);}
+$('contador').textContent=rs.length+' de '+alumnos.length+' alumnos';$('sin-resultados').hidden=!listaCargada||rs.length!==0;
+}
+function rpcLeer(){return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).alumnosLeer());}
+function rpcGuardar(accion,clave,datos){return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).alumnosGuardar(accion,clave,datos));}
+async function cargar(notice=''){setBusy(true);estado('Consultando Google Sheets…');try{const res=await rpcLeer();if(!res||!res.ok||!Array.isArray(res.datos))throw Error('Respuesta de datos incompatible.');alumnos=res.datos;listaCargada=true;rellena('grupo',alumnos.map(a=>a.GRUPO),'Todos los grupos');rellena('necesidad',alumnos.map(a=>a.NECESIDAD_DE_ATENCION),'Todas las necesidades');render();estado(notice||'Datos actualizados desde Google Sheets.');}catch(err){estado((notice?notice+' ': '')+'No fue posible consultar: '+(err.message||String(err))+'. Revisa tu sesión e implementación.',true);}finally{setBusy(false);}}
+function armarCampos(){for(const [id,label] of comps){const d=document.createElement('div'),l=texto('label',label),s=document.createElement('select');l.htmlFor=id;s.id=s.name=id;s.required=true;for(const v of ['', 'bajo','medio','alto']){const o=texto('option',v||'Selecciona');o.value=v;s.appendChild(o);}d.appendChild(l);d.appendChild(s);$('competencias').appendChild(d);}}
+function abrirEditor(a){if(ocupado||!listaCargada)return;editando=a?a.ID_ALUMNO:null;$('titulo-editor').textContent=a?'Editar '+a.ID_ALUMNO:'Agregar alumno';$('formulario').reset();$('id').disabled=!!a;
+if(a){for(const k of keys.slice(0,-1)){const el=$('formulario').elements.namedItem(k);if(el)el.value=a[k]??'';}}else{const seq=Math.max(0,...alumnos.map(r=>Number(String(r.ID_ALUMNO).split('-')[1])||0))+1;$('id').value='ALT-'+String(seq).padStart(3,'0');}
+$('editor').hidden=false;$('editor').scrollIntoView({behavior:'smooth',block:'start'});}
+function cerrarEditor(){$('editor').hidden=true;editando=null;}
+async function guardar(e){e.preventDefault();if(ocupado)return;const form=$('formulario'),datos={};for(const k of keys.slice(0,-1))datos[k]=String(form.elements.namedItem(k).value).trim();datos.SEMESTRE=Number(datos.SEMESTRE);if(!new RegExp('^'+datos.SEMESTRE+'[A-Z]+$').test(datos.GRUPO)){estado('El grupo debe coincidir con el semestre.',true);return;}
+const accion=editando?'editar':'agregar',clave=editando?{ID_ALUMNO:editando}:null;setBusy(true);estado('Guardando registro…');
+try{const r=await rpcGuardar(accion,clave,datos);if(!r||!r.ok)throw Error(r?.error||'No se confirmó el guardado.');cerrarEditor();await cargar('Registro '+datos.ID_ALUMNO+' guardado correctamente.');}catch(err){estado('No se confirmó el guardado: '+(err.message||String(err))+'. Actualiza los datos antes de volver a intentar.',true);}finally{setBusy(false);}
+}
+if(typeof google!=='undefined'&&google.script&&google.script.run){$('app').hidden=false;$('toolbar').hidden=false;armarCampos();['busqueda','grupo','necesidad'].forEach(id=>{ $(id).addEventListener('input',render);$(id).addEventListener('change',render);});$('limpiar').addEventListener('click',()=>{$('busqueda').value=$('grupo').value=$('necesidad').value='';render();});$('nuevo').addEventListener('click',()=>abrirEditor(null));$('cancelar').addEventListener('click',cerrarEditor);$('recargar').addEventListener('click',()=>cargar());$('formulario').addEventListener('submit',guardar);cargar();}
+else{$('entrada').hidden=false;$('abrir').href=API_URL+'?vista=alumnos';}
+</script>
+</body>
+</html>

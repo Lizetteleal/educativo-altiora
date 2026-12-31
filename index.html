@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inicio | Educativo Altiora</title>
+<script>const API_URL = "https://script.google.com/a/macros/uvp.edu.mx/s/AKfycbyt9ku8Yc19VYeommaFj8TVQ9B3HvsJEfryaCpvjGl3_VnFXS_tGeqNH8RT6eCe7ulY/exec";</script>
+<style>
+:root{color-scheme:light;--navy:#193d53;--text:#243947;--muted:#617482;--border:#dce5e9;--bg:#f3f6f8;--accent:#23776d;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 "Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:var(--navy);color:white;padding:22px 28px}
+.brand{max-width:1480px;margin:auto;display:flex;align-items:center;gap:12px}
+.mark{width:39px;height:39px;border:1px solid #8ba4b4;border-radius:10px;display:grid;place-items:center;font-size:22px;font-weight:700;flex-shrink:0}
+.brand strong{display:block;font-size:20px;letter-spacing:.2px}
+.brand span{font-size:12px;color:#d5e4eb}
+main{max-width:1160px;margin:auto;padding:42px 28px 24px}
+h1{font-size:31px;line-height:1.2;margin:0 0 8px;letter-spacing:-.8px}
+.subtitle{margin:0;color:var(--muted);font-size:15px}
+.intro{margin-bottom:30px}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.module{display:flex;flex-direction:column;align-items:flex-start;gap:13px;min-height:190px;background:var(--white);border:1px solid var(--border);border-radius:12px;box-shadow:0 2px 12px #193d5307;padding:22px;text-decoration:none;color:var(--text);transition:border-color .15s,box-shadow .15s,transform .15s}
+.module:hover{border-color:#93b6ba;box-shadow:0 4px 16px #193d5312;transform:translateY(-2px)}
+.module:focus-visible{outline:3px solid #76b9af;outline-offset:3px}
+.symbol{width:42px;height:42px;background:#e3f0ed;color:var(--accent);border-radius:9px;display:grid;place-items:center;font-size:20px;font-weight:650}
+.module h2{margin:0;font-size:19px;color:var(--navy);letter-spacing:-.25px}
+.module p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.open{margin-top:auto;font-weight:600;font-size:13px;color:var(--accent)}
+footer{font-size:12px;color:var(--muted);padding:24px 2px;border-top:1px solid var(--border);margin-top:28px}
+@media(max-width:840px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){header{padding:16px}main{padding:25px 15px}h1{font-size:26px}nav{grid-template-columns:1fr;gap:12px}.module{min-height:155px;padding:18px}}
+@media(prefers-reduced-motion:reduce){.module{transition:none}}
+ .panel{background:white;border:1px solid var(--border);border-radius:12px;padding:18px;margin:0 0 20px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}button,select,input{font:inherit;padding:10px;border:1px solid var(--border);border-radius:7px}button{background:var(--navy);color:white;cursor:pointer;min-height:44px}button:disabled{opacity:.5;cursor:default}label{display:block;margin:8px 0}input{display:block;width:100%}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}.count{font-weight:600;color:var(--accent)}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="mark" aria-hidden="true">A</div>
+    <div><strong>Educativo Altiora</strong><span>Gestión y análisis curricular · Bachillerato</span></div>
+  </div>
+</header>
+<main>
+  <section class="intro" aria-labelledby="titulo">
+    <h1 id="titulo">Plataforma curricular</h1>
+    <p class="subtitle">Selecciona un módulo para consultar y organizar la información académica.</p>
+  </section>
+  <section class="panel"><div class="toolbar"><strong>Google Sheets</strong><button id="refresh">Actualizar datos</button><a id="check" target="_blank" rel="noopener">Comprobar URL</a></div><p id="status" role="status" aria-live="polite">Conectando…</p><small>Utiliza exclusivamente datos ficticios. No publiques información personal de estudiantes.</small></section>
+  <nav aria-label="Menú principal">
+    <a class="module" href="alumnos.html">
+      <div class="symbol" aria-hidden="true">A</div>
+      <div><h2>Alumnos</h2><p>Desempeño por competencia, necesidades de atención y adaptaciones curriculares.</p></div>
+      <span class="count" data-count="ALUMNOS">Sin consultar</span>
+      <span class="open">Abrir módulo &#8594;</span>
+    </a>
+    <a class="module" href="estrategias.html">
+      <div class="symbol" aria-hidden="true">E</div>
+      <div><h2>Estrategias pedagógicas</h2><p>Actividades, recursos y criterios de evaluación vinculados con las competencias.</p></div>
+      <span class="count" data-count="ESTRATEGIAS">Sin consultar</span>
+      <span class="open">Abrir módulo &#8594;</span>
+    </a>
+    <a class="module" href="evaluacion.html">
+      <div class="symbol" aria-hidden="true">✓</div>
+      <div><h2>Evaluación</h2><p>Indicadores, rúbricas de cuatro niveles y resultados de aprendizaje.</p></div>
+      <span class="count" data-count="EVALUACION">Sin consultar</span>
+      <span class="open">Abrir módulo &#8594;</span>
+    </a>
+    <a class="module" href="plan-estudios.html">
+      <div class="symbol" aria-hidden="true">P</div>
+      <div><h2>Plan de estudios</h2><p>Asignaturas, competencias y matriz de trazabilidad curricular.</p></div>
+      <span class="count" data-count="PLAN_ESTUDIOS">Sin consultar</span>
+      <span class="open">Abrir módulo &#8594;</span>
+    </a>
+    <a class="module" href="formacion.html">
+      <div class="symbol" aria-hidden="true">F</div>
+      <div><h2>Formación docente</h2><p>Cursos de capacitación y desarrollo de competencias docentes.</p></div>
+      <span class="count" data-count="CURSOS">Sin consultar</span>
+      <span class="open">Abrir módulo &#8594;</span>
+    </a>
+  </nav>
+  <section class="panel" style="margin-top:20px"><h2>Administrar registros</h2><p>Selecciona un módulo para agregar o editar registros de su tabla principal.</p><div class="toolbar"><select id="sheet" aria-label="Módulo"><option value="ALUMNOS">Alumnos</option><option value="ESTRATEGIAS">Estrategias</option><option value="EVALUACION">Evaluación</option><option value="PLAN_ESTUDIOS">Plan de estudios</option><option value="CURSOS">Formación docente</option></select><select id="record" aria-label="Registro" disabled></select></div><form id="editor" hidden><div class="fields" id="fields"></div><button id="save" type="submit">Guardar en Google Sheets</button></form><p id="saveStatus" role="status"></p></section>
+  <footer>Educativo Altiora · Proyecto académico de la Maestría en Innovación Docente</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const keys={ALUMNOS:['ID_ALUMNO'],ESTRATEGIAS:['ID_ESTRATEGIA'],EVALUACION:['ID_EVALUACION'],PLAN_ESTUDIOS:['ID_ASIGNATURA','ID_COMPETENCIA','SEMESTRE','ID_ESTRATEGIA','ID_INDICADOR'],CURSOS:['ID_CURSO']};
+const calculated={ALUMNOS:['ID_COMPETENCIA_PRIORITARIA'],EVALUACION:['SEMESTRE','ID_ASIGNATURA','ID_INDICADOR','INDICADOR','NIVEL_1_INICIAL','NIVEL_2_EN_PROCESO','NIVEL_3_LOGRADO','NIVEL_4_DESTACADO','NIVEL_RESULTADO','DESEMPEÑO_ORIGINAL','DESEMPEÑO_EQUIVALENTE','COHERENCIA_CON_ORIGINAL']};
+let data={},busy=false;
+$('check').href=API_URL;
+async function request(payload){
+ const response=await fetch(API_URL,payload?{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(payload),redirect:'follow'}:{method:'GET',redirect:'follow',cache:'no-store'});
+ if(!response.ok)throw Error('HTTP '+response.status);
+ const result=await response.json();if(!result.ok)throw Error(result.error||'Respuesta no válida');return result;
+}
+async function load(){
+ $('refresh').disabled=true;$('editor').hidden=true;$('record').disabled=true;$('status').textContent='Consultando Google Sheets…';
+ try{const result=await request();data=result.datos;for(const el of document.querySelectorAll('[data-count]')){const rows=data[el.dataset.count]?.principal;if(!Array.isArray(rows))throw Error('Falta una tabla');el.textContent=rows.length+' registros';} $('status').textContent='Conectado · '+new Date().toLocaleString('es-MX');populate();return true;}
+ catch(e){data={};for(const el of document.querySelectorAll('[data-count]'))el.textContent='Sin consultar';$('status').textContent='No se pudo conectar. Revisa permisos, implementación y CORS. '+e.message;return false;}finally{$('refresh').disabled=false;}
+}
+function rows(){return data[$('sheet').value]?.principal||[];}
+function populate(){const r=$('record');r.replaceChildren(new Option('Agregar registro','new'));rows().forEach((row,i)=>r.add(new Option(keys[$('sheet').value].map(k=>row[k]).join(' / '),String(i))));r.disabled=!data[$('sheet').value];render();}
+function render(){const list=rows(),name=$('sheet').value,existing=$('record').value!=='new',row=existing?list[Number($('record').value)]:list[0];$('fields').replaceChildren();$('editor').hidden=!row;if(!row){$('saveStatus').textContent='Sin registros de referencia: agrega la primera fila desde la hoja de cálculo.';return;}for(const [k,v] of Object.entries(row)){if((calculated[name]||[]).includes(k))continue;const label=document.createElement('label');label.textContent=k;const input=document.createElement('input');input.name=k;input.required=true;input.value=existing?String(v??''):'';input.readOnly=existing&&keys[name].includes(k);label.append(input);$('fields').append(label);} $('saveStatus').textContent='';}
+$('sheet').onchange=populate;$('record').onchange=render;$('refresh').onclick=load;
+$('editor').onsubmit=async e=>{e.preventDefault();if(busy)return;const name=$('sheet').value,existing=$('record').value!=='new',row=existing?rows()[Number($('record').value)]:null;const values=Object.fromEntries(new FormData(e.target));for(const k of Object.keys(values)){if(typeof (row||rows()[0])[k]==='number'&&values[k].trim()!=='')values[k]=Number(values[k]);}const payload={accion:existing?'editar':'agregar',pestana:name,tabla:'principal',datos:values};if(existing)payload.clave=Object.fromEntries(keys[name].map(k=>[k,row[k]]));busy=true;for(const id of ['save','sheet','record','refresh'])$(id).disabled=true;$('saveStatus').textContent='Guardando…';try{await request(payload);const refreshed=await load();$('saveStatus').textContent=refreshed?'Registro guardado y datos actualizados.':'Guardado confirmado; no se pudo actualizar la consulta.';}catch(err){$('saveStatus').textContent='No se confirmó el guardado. Actualiza y verifica antes de reintentar. '+err.message;}finally{busy=false;for(const id of ['save','sheet','record','refresh'])$(id).disabled=false;}};
+load();
+</script>
+</body>
+</html>
