@@ -57,7 +57,7 @@ main{max-width:1480px;margin:auto;padding:28px}h1{font-size:31px;line-height:1.2
 </main>
 <script>
 // URL de la aplicación web (sin el punto después de exec).
-const API_URL = "https://script.google.com/a/macros/uvp.edu.mx/s/AKfycbyt9ku8Yc19VYeommaFj8TVQ9B3HvsJEfryaCpvjGl3_VnFXS_tGeqNH8RT6eCe7ulY/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbyt9ku8Yc19VYeommaFj8TVQ9B3HvsJEfryaCpvjGl3_VnFXS_tGeqNH8RT6eCe7ulY/exec";
 // Esta misma página se puede publicar en GitHub Pages y copiar en HtmlService.
 // GitHub abre la URL protegida en otra pestaña; Apps Script usa google.script.run.
 const $=id=>document.getElementById(id);
@@ -74,8 +74,21 @@ const rs=alumnos.filter(a=>norm(keys.map(k=>a[k]).join(' ')).includes(q)&&(!g||S
 for(const a of rs){const tr=document.createElement('tr');keys.forEach((k,i)=>{const td=document.createElement('td');if(i>=3&&i<=8){td.className='level-col';const v=String(a[k]);td.appendChild(texto('span',v,'level '+(['bajo','medio','alto'].includes(v)?v:'')));}else{td.textContent=a[k]??'';if(i===9)td.className='need';if(i===10)td.className='adapt';if(i===11)td.className='priority';}tr.appendChild(td);});const td=document.createElement('td'),b=texto('button','Editar','editar');b.type='button';b.disabled=ocupado;b.addEventListener('click',()=>abrirEditor(a));td.appendChild(b);tr.appendChild(td);$('alumnos').appendChild(tr);}
 $('contador').textContent=rs.length+' de '+alumnos.length+' alumnos';$('sin-resultados').hidden=!listaCargada||rs.length!==0;
 }
-function rpcLeer(){return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).alumnosLeer());}
-function rpcGuardar(accion,clave,datos){return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).alumnosGuardar(accion,clave,datos));}
+async function consulta(payload){
+ const response=await fetch(API_URL,payload?{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(payload)}:{cache:'no-store'});
+ if(!response.ok)throw Error('HTTP '+response.status);
+ const result=await response.json();
+ if(!result.ok)throw Error(result.error||'Respuesta no válida de Google');
+ return result;
+}
+async function rpcLeer(){const result=await consulta();return {ok:true,datos:result.datos.ALUMNOS.principal};}
+async function rpcGuardar(accion,clave,datos){
+ const payload={accion,pestana:'ALUMNOS',tabla:'principal',datos};
+ if(clave)payload.clave=clave;
+ const res=await consulta(payload);
+ if(res.clave?.ID_ALUMNO!==datos.ID_ALUMNO)throw Error('Verifica el registro antes de volver a intentar.');
+ return res;
+}
 async function cargar(notice=''){setBusy(true);estado('Consultando Google Sheets…');try{const res=await rpcLeer();if(!res||!res.ok||!Array.isArray(res.datos))throw Error('Respuesta de datos incompatible.');alumnos=res.datos;listaCargada=true;rellena('grupo',alumnos.map(a=>a.GRUPO),'Todos los grupos');rellena('necesidad',alumnos.map(a=>a.NECESIDAD_DE_ATENCION),'Todas las necesidades');render();estado(notice||'Datos actualizados desde Google Sheets.');}catch(err){estado((notice?notice+' ': '')+'No fue posible consultar: '+(err.message||String(err))+'. Revisa tu sesión e implementación.',true);}finally{setBusy(false);}}
 function armarCampos(){for(const [id,label] of comps){const d=document.createElement('div'),l=texto('label',label),s=document.createElement('select');l.htmlFor=id;s.id=s.name=id;s.required=true;for(const v of ['', 'bajo','medio','alto']){const o=texto('option',v||'Selecciona');o.value=v;s.appendChild(o);}d.appendChild(l);d.appendChild(s);$('competencias').appendChild(d);}}
 function abrirEditor(a){if(ocupado||!listaCargada)return;editando=a?a.ID_ALUMNO:null;$('titulo-editor').textContent=a?'Editar '+a.ID_ALUMNO:'Agregar alumno';$('formulario').reset();$('id').disabled=!!a;
@@ -86,8 +99,8 @@ async function guardar(e){e.preventDefault();if(ocupado)return;const form=$('for
 const accion=editando?'editar':'agregar',clave=editando?{ID_ALUMNO:editando}:null;setBusy(true);estado('Guardando registro…');
 try{const r=await rpcGuardar(accion,clave,datos);if(!r||!r.ok)throw Error(r?.error||'No se confirmó el guardado.');cerrarEditor();await cargar('Registro '+datos.ID_ALUMNO+' guardado correctamente.');}catch(err){estado('No se confirmó el guardado: '+(err.message||String(err))+'. Actualiza los datos antes de volver a intentar.',true);}finally{setBusy(false);}
 }
-if(typeof google!=='undefined'&&google.script&&google.script.run){$('app').hidden=false;$('toolbar').hidden=false;armarCampos();['busqueda','grupo','necesidad'].forEach(id=>{ $(id).addEventListener('input',render);$(id).addEventListener('change',render);});$('limpiar').addEventListener('click',()=>{$('busqueda').value=$('grupo').value=$('necesidad').value='';render();});$('nuevo').addEventListener('click',()=>abrirEditor(null));$('cancelar').addEventListener('click',cerrarEditor);$('recargar').addEventListener('click',()=>cargar());$('formulario').addEventListener('submit',guardar);cargar();}
-else{$('entrada').hidden=false;$('abrir').href=API_URL+'?vista=alumnos';}
+{$('app').hidden=false;$('toolbar').hidden=false;armarCampos();['busqueda','grupo','necesidad'].forEach(id=>{ $(id).addEventListener('input',render);$(id).addEventListener('change',render);});$('limpiar').addEventListener('click',()=>{$('busqueda').value=$('grupo').value=$('necesidad').value='';render();});$('nuevo').addEventListener('click',()=>abrirEditor(null));$('cancelar').addEventListener('click',cerrarEditor);$('recargar').addEventListener('click',()=>cargar());$('formulario').addEventListener('submit',guardar);cargar();}
+
 </script>
 </body>
 </html>
